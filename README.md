@@ -1,87 +1,86 @@
-# 🩺 Healthcare Symptom Checker (AI Powered)
+# Healthcare Symptom Checker
 
-## 🚀 Overview
+A simple full-stack app where you can enter symptoms and get possible conditions and suggestions using an AI model.
 
-The Healthcare Symptom Checker is a full-stack web application that allows users to input their symptoms and receive AI-generated insights including possible conditions, severity level, recommendations, and guidance on when to consult a doctor.
-
-This project is built for **educational purposes only** and does not provide medical diagnosis.
+This is built for learning purposes and not for real medical use.
 
 ---
 
-## ✨ Features
+## What it does
 
-* 🧠 AI-powered symptom analysis using Groq
-* 📋 Structured output (conditions, severity, recommendations, doctor advice)
-* 🕒 History tracking of previous queries
-* 🎨 Modern UI with Tailwind CSS
-* ⚡ Fast and responsive experience
-* ⚠️ Built-in medical disclaimer for safe usage
+* Takes symptoms as input
+* Sends them to an AI model (via Groq API)
+* Returns:
+
+  * possible conditions
+  * severity
+  * basic recommendations
+  * when to see a doctor
+* Saves previous searches in database
 
 ---
 
-## 🏗️ Tech Stack
+## Tech Stack
 
-### Frontend
+Frontend:
 
 * React (Vite)
 * Tailwind CSS
 
-### Backend
+Backend:
 
 * Node.js
-* Express.js
-* MongoDB (Mongoose)
+* Express
+* MongoDB
 
-### AI Integration
+AI:
 
 * Groq API
 * Model: `openai/gpt-oss-120b`
 
 ---
 
-## 📂 Project Structure
+## Folder Structure
 
 ```
 backend/
-│── config/
-│── controllers/
-│── models/
-│── routes/
-│── server.js
+  controllers/
+  models/
+  routes/
+  config/
+  server.js
 
 frontend/
-│── src/
-│── public/
+  src/
+  public/
 ```
 
 ---
 
-## ⚙️ Installation & Setup
+## Setup
 
-### 1️⃣ Clone the Repository
+Clone repo:
 
 ```
 git clone https://github.com/m-atharkhan/Healthcare-Symptor.git
 cd Healthcare-Symptor
 ```
 
----
-
-### 2️⃣ Backend Setup
+### Backend
 
 ```
 cd backend
 npm install
 ```
 
-Create a `.env` file:
+Create `.env`:
 
 ```
-MONGO_URI=your_mongodb_connection
-GROQ_API_KEY=your_groq_api_key
+MONGO_URI=your_mongodb_uri
+GROQ_API_KEY=your_api_key
 ```
 
-Run backend:
+Run:
 
 ```
 npm start
@@ -89,7 +88,7 @@ npm start
 
 ---
 
-### 3️⃣ Frontend Setup
+### Frontend
 
 ```
 cd frontend
@@ -99,90 +98,39 @@ npm run dev
 
 ---
 
-## 🌐 Usage
+## Usage
 
-1. Open the app in your browser
-2. Enter symptoms (e.g., fever, headache, fatigue)
-3. Click **Analyze Symptoms**
-4. View:
-
-   * Possible conditions
-   * Severity level
-   * Recommendations
-   * Doctor consultation advice
+* Open the app
+* Enter symptoms
+* Click analyze
+* Results will be shown below
+* Previous results are stored
 
 ---
 
-## 🔄 API Endpoints
+## API
 
-### POST `/analyze`
-
-* Input: `{ symptoms: string }`
-* Output:
+POST `/analyze`
 
 ```
 {
-  "result": {
-    "conditions": [],
-    "severity": "",
-    "recommendations": [],
-    "doctorAdvice": "",
-    "disclaimer": ""
-  }
+  "symptoms": "fever, headache"
 }
 ```
 
----
+GET `/history`
 
-### GET `/history`
-
-* Returns all previous symptom analyses
+Returns stored records
 
 ---
 
-## ⚠️ Disclaimer
+## Note
 
-This application is intended for **educational purposes only**.
-
-It does not provide medical advice, diagnosis, or treatment.
-Always consult a qualified healthcare professional for medical concerns.
+This is not a medical tool.
+Do not rely on it for actual diagnosis.
 
 ---
 
-## 🎯 Evaluation Highlights
-
-* Clean MVC backend architecture
-* Robust error handling
-* Structured LLM output
-* Safety-focused design
-* Modern responsive UI
-
----
-
-## 📹 Demo
-
-(Add your demo video link here)
-
----
-
-## 📸 Screenshots
-
-(Add screenshots here)
-
----
-
-## 🤝 Contribution
-
-Feel free to fork this repository and improve it.
-
----
-
-## 📜 License
-
-This project is open-source and available under the MIT License.
-
----
-
-## 👨‍💻 Author
+## Author
 
 Mohammad Athar
