@@ -1,5 +1,14 @@
 # Healthcare Symptom Checker
 
+## 🎥 Demo Video
+
+https://www.loom.com/share/cbd7f9f45b6d42438b94b2d4f96706d9
+
+Short demo of the application showing full flow (input → AI → output → history)
+
+---
+
+
 A simple full-stack app where you can enter symptoms and get possible conditions and suggestions using an AI model.
 
 This is built for learning purposes and not for real medical use.
